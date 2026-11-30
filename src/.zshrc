@@ -10,10 +10,17 @@ source $HOME/.secrets
 # Use vi mode
 bindkey -v
 
+# makes esc much snappier
+KEYTIMEOUT=10
+
 # allow us to open the command line in nvim for focused editing
 autoload -z edit-command-line
 zle -N edit-command-line
 bindkey -M vicmd v edit-command-line
+
+# made option left/right move by words
+bindkey -M viins '^[b' backward-word
+bindkey -M viins '^[f' forward-word
 
 # PATH configuration
 
