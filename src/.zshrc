@@ -10,6 +10,11 @@ source $HOME/.secrets
 # Use vi mode
 bindkey -v
 
+# allow us to open the command line in nvim for focused editing
+autoload -z edit-command-line
+zle -N edit-command-line
+bindkey -M vicmd v edit-command-line
+
 # PATH configuration
 
 # cargo
