@@ -1,7 +1,6 @@
 .idea
 .DS_STORE
 bruno
-.DS_Store
 .claude/settings.local.json
 .claude/worktrees
 .worktreeinclude
