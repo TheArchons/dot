@@ -1,7 +1,14 @@
+# Config
+
+# History
 SAVEHIST=1000000000000000  # Save most-recent 10000 lines
 HISTFILE=~/.zsh_history
 
+# Source secrets
 source $HOME/.secrets
+
+# Use vi mode
+bindkey -v
 
 # PATH configuration
 
