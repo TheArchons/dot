@@ -2,7 +2,7 @@
 call plug#begin()
     Plug 'andweeb/presence.nvim' 
     
-    Plug 'github/copilot.vim'
+    "Plug 'github/copilot.vim'
      
     Plug 'luochen1990/rainbow' 
     

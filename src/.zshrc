@@ -39,6 +39,12 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 # add v2ray to path
 export PATH="$HOME/apps/v2rayN-linux-64:$PATH"
 
+# add smolcc to path
+export PATH="$HOME/code/smolcc:$PATH"
+
+# add charm to path
+export PATH="/Applications/PyCharm.app/Contents/MacOS:$PATH"
+
 # set dlph to autorun dolphin without outputting text to the terminal
 alias dlph="nohup dolphin . >/dev/null 2>&1 &"
 
@@ -65,8 +71,8 @@ alias rm="echo 'rm is cringe tbh'"
 
 # shorten trash-cli commands
 alias tp="trash-put"
-alias tl="trash-list"
-alias tr="trash-restore"
+alias tls="trash-list"
+alias tre="trash-restore"
 
 # set rb to run ruby
 alias rb="ruby"
@@ -131,9 +137,31 @@ export PATH="/Users/archons/.local/bin:$PATH"
 export PATH="$PATH:/Users/archons/.local/bin"
 export PGDATA="/Users/archons/code/postgres"
 
+# gcloud extensions
+export PATH="$PATH:/opt/homebrew/share/google-cloud-sdk/bin"
+
+# claude force max mode
+# export CLAUDE_CODE_EFFORT_LEVEL="max"
+
 source /Users/archons/.cargo/env
+
+source $HOME/.secrets
+
+# zsh function to copy to clipboard
+copy() {
+  local b64
+  b64=$(cat "${@:--}" | base64 | tr -d '\n')
+  printf '\e]52;c;%s\a' "$b64" > /dev/tty
+}
 
 # bun completions
 [ -s "/Users/archons/.bun/_bun" ] && source "/Users/archons/.bun/_bun"
 
 [ -f "/Users/archons/.ghcup/env" ] && . "/Users/archons/.ghcup/env" # ghcup-env
+
+. "$HOME/.local/bin/env"
+
+scc() { if [ "$1" = cd ]; then cd "$(command scc cd "$2")"; else command scc "$@"; fi; }
+
+# Added by cua-driver-rs installer — see https://github.com/trycua/cua
+export PATH="/Users/alexanderli/.local/bin:$PATH"

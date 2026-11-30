@@ -5,4 +5,6 @@
 	email = github@thearchons.xyz
 [core]
 	autocrlf = input
-	excludesfile = /Users/archons/.gitignore
+	excludesFile = ~/.gitignore
+[push]
+	autoSetupRemote = true
