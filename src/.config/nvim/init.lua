@@ -60,7 +60,7 @@ vim.o.confirm = true
 -- Use <Esc> to exit terminal mode
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
--- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows
+-- Window navigation
 vim.keymap.set({ 't' }, '<leader>h', '<C-\\><C-n><C-w>h')
 vim.keymap.set({ 't' }, '<leader>j', '<C-\\><C-n><C-w>j')
 vim.keymap.set({ 't' }, '<leader>k', '<C-\\><C-n><C-w>k')
