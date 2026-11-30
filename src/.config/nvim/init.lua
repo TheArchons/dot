@@ -1,91 +1,126 @@
--- use init.vim (vimrc.vim)
-local vimrc = vim.fn.stdpath("config") .. "/vimrc.vim"
-vim.cmd.source(vimrc)
+-- Set <space> as the leader key
+-- See `:h mapleader`
+-- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+vim.g.mapleader = ' '
 
-local keyset = vim.keymap.set
+-- OPTIONS
+--
+-- See `:h vim.o`
+-- For more options, you can see `:h option-list`
+-- To see documentation for an option, you can use `:h 'optionname'`, for example `:h 'number'`
+-- (Note the single quotes)
 
--- nvim-tree
+vim.o.number = true -- Show current line number
 
--- disable netrw at the very start of your init.lua (strongly advised)
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
+-- Show line numbers relative to where the cursor is.
+-- Affects the 'number' option above, see `:h number_relativenumber`.
+vim.o.relativenumber = true
 
--- set termguicolors to enable highlight groups
-vim.opt.termguicolors = true
+-- Sync clipboard between OS and Neovim. Schedule the setting after `UIEnter` because it can
+-- increase startup-time. Remove this option if you want your OS clipboard to remain independent.
+-- See `:h 'clipboard'`
+vim.api.nvim_create_autocmd('UIEnter', {
+  callback = function()
+    vim.o.clipboard = 'unnamedplus'
+  end,
+})
 
--- setup nvim-tree
-require("nvim-tree").setup {
-    -- show gitignore files
-    git = {
-        ignore = false,
-    },
+
+-- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
+
+vim.o.cursorline = true -- Highlight the line where the cursor is on.
+vim.o.scrolloff = 10 -- Keep this many screen lines above/below the cursor.
+
+
+-- show <tab> and trailing spaces with special characters
+vim.o.list = true -- Show <tab> and trailing spaces.
+vim.opt.listchars = {
+  tab      = "→ ",   -- tab start, then spaces fill the rest of the tab width
+  trail    = "·",    -- trailing spaces
+  nbsp     = "␣",    -- non-breaking space
+  extends  = "›",    -- line continues off the right edge (with nowrap)
+  precedes = "‹",    -- line continues off the left edge (with nowrap)
 }
 
--- open nvim-tree on startup
-vim.cmd("autocmd VimEnter * NvimTreeOpen")
+-- Make them dim so they can't be mistaken for real characters
+vim.api.nvim_set_hl(0, "Whitespace", { fg = "#4a4a4a" })  -- tab, trail, nbsp, space, lead
+vim.api.nvim_set_hl(0, "NonText",    { fg = "#4a4a4a" })  -- extends, precedes
 
--- show gitignore files
-vim.g.nvim_tree_gitignore = 1
+-- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
+-- instead raise a dialog asking if you wish to save the current file(s). See `:h 'confirm'`
+vim.o.confirm = true
 
--- exit terminal mode with esc
-vim.cmd("tnoremap <Esc> <C-\\><C-n>")
+-- KEYMAPS
+--
+-- See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
 
--- setup toggleterm
-require("toggleterm").setup {
-    size = 10,
-    open_mapping = [[<c-\>]],
-    shade_filetypes = {},
-    shade_terminals = true,
-    shading_factor = 1, -- the degree by which to darken to terminal colour, default: 1 for dark backgrounds, 3 for light
-    start_in_insert = true,
-    persist_size = true,
-    direction = 'horizontal',
-    close_on_exit = true, -- close the terminal window when the process exits
-    shell = vim.o.shell, -- change the default shell
-    autochdir = true,
-}
+-- Use <Esc> to exit terminal mode
+vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
--- nvim-treesitter
---[[require'nvim-treesitter.configs'.setup {
-    ensure_installed = "all",
-    highlight = {
-        enable = true,
-        disable = { "latex" }
-    },
-    indent = {
-        enable = true,
-    },
-    autotag = {
-        enable = true,
-    },
-    rainbow = {
-        enable = true,
-        extended_mode = true,
-        max_file_lines = 1000,
-    },
-    context_commentstring = {
-        enable = true,
-    },
-    matchup = {
-        enable = true,
-    }
-}--]]
+-- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows
+vim.keymap.set({ 't' }, '<leader>h', '<C-\\><C-n><C-w>h')
+vim.keymap.set({ 't' }, '<leader>j', '<C-\\><C-n><C-w>j')
+vim.keymap.set({ 't' }, '<leader>k', '<C-\\><C-n><C-w>k')
+vim.keymap.set({ 't' }, '<leader>l', '<C-\\><C-n><C-w>l')
+vim.keymap.set({ 'n' }, '<leader>h', '<C-w>h')
+vim.keymap.set({ 'n' }, '<leader>j', '<C-w>j')
+vim.keymap.set({ 'n' }, '<leader>k', '<C-w>k')
+vim.keymap.set({ 'n' }, '<leader>l', '<C-w>l')
 
--- Shift + tab to cycle between split windows
-vim.api.nvim_set_keymap('n', '<S-Tab>', '<C-W><C-W>', {noremap = true, silent = true})
+-- FzfLua hotkeys
+vim.keymap.set({ 'n', 't' }, '<leader>f', '<cmd>:FzfLua grep_project<cr>')
+vim.keymap.set({ 'n', 't' }, '<leader>p', '<cmd>:FzfLua files<cr>')
 
--- enable autoclose
-require("autoclose").setup()
+-- AUTOCOMMANDS (EVENT HANDLERS)
+--
+-- See `:h lua-guide-autocommands`, `:h autocmd`, `:h nvim_create_autocmd()`
 
--- Use <c-space> to trigger completion
-keyset("i", "<c-space>", "coc#pum#confirm()", {silent = true, expr = true})
+-- Highlight when yanking (copying) text.
+-- Try it with `yap` in normal mode. See `:h vim.hl.on_yank()`
+vim.api.nvim_create_autocmd('TextYankPost', {
+  desc = 'Highlight when yanking (copying) text',
+  callback = function()
+    vim.hl.on_yank()
+  end,
+})
 
--- Navigate to code window on startup
-vim.cmd("autocmd VimEnter * wincmd p")
+-- USER COMMANDS: DEFINE CUSTOM COMMANDS
+--
+-- See `:h nvim_create_user_command()` and `:h user-commands`
 
--- nvim tree should not count as a window, so wq should work as expected
-vim.cmd("autocmd BufEnter * if winnr('$') == 1 && &filetype == 'NvimTree' | quit | endif")
+-- Create a command `:GitBlameLine` that print the git blame for the current line
+vim.api.nvim_create_user_command('GBlame', function()
+  local line_number = vim.fn.line('.') -- Get the current line number. See `:h line()`
+  local filename = vim.api.nvim_buf_get_name(0)
+  print(vim.system({ 'git', 'blame', '-L', line_number .. ',+1', filename }):wait().stdout)
+end, { desc = 'Print the git blame for the current line' })
 
--- use ; to enter command mode
-keyset("n", ";", ":", {noremap = true})
+-- PLUGINS
+--
+-- See `:h :packadd`, `:h vim.pack`
 
+-- Add the "nohlsearch" package to automatically disable search highlighting after
+-- 'updatetime' and when going to insert mode.
+vim.cmd('packadd! nohlsearch')
+
+-- Install third-party plugins via "vim.pack.add()".
+vim.pack.add({
+  -- Quickstart configs for LSP
+  'https://github.com/neovim/nvim-lspconfig',
+  -- Fuzzy picker
+  'https://github.com/ibhagwan/fzf-lua',
+  -- Autocompletion
+  'https://github.com/nvim-mini/mini.completion',
+  -- Enhanced quickfix/loclist
+  'https://github.com/stevearc/quicker.nvim',
+  -- Git integration
+  'https://github.com/lewis6991/gitsigns.nvim',
+})
+
+require('fzf-lua').setup { fzf_colors = true }
+require('mini.completion').setup {}
+require('quicker').setup {}
+require('gitsigns').setup {}
