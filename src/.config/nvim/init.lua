@@ -30,10 +30,14 @@ vim.api.nvim_create_autocmd('UIEnter', {
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
-
 vim.o.cursorline = true -- Highlight the line where the cursor is on.
 vim.o.scrolloff = 10 -- Keep this many screen lines above/below the cursor.
 
+-- use spaces
+vim.opt.expandtab = true
+vim.opt_local.tabstop     = 4
+vim.opt_local.softtabstop = -1
+vim.opt_local.shiftwidth  = 4
 
 -- show <tab> and trailing spaces with special characters
 vim.o.list = true -- Show <tab> and trailing spaces.
@@ -87,6 +91,11 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+vim.api.nvim_create_autocmd('VimEnter', {
+  desc = 'Open neo-tree',
+  command = 'Neotree show' -- show does not focus on the buffer, so we start on the actual opened file
+})
+
 -- USER COMMANDS: DEFINE CUSTOM COMMANDS
 --
 -- See `:h nvim_create_user_command()` and `:h user-commands`
@@ -118,9 +127,23 @@ vim.pack.add({
   'https://github.com/stevearc/quicker.nvim',
   -- Git integration
   'https://github.com/lewis6991/gitsigns.nvim',
+  -- neo-tree
+  {
+    src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
+    version = vim.version.range('3')
+  },
+  -- dependencies
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/MunifTanjim/nui.nvim",
+  -- optional, but recommended
+  "https://github.com/nvim-tree/nvim-web-devicons",
 })
 
 require('fzf-lua').setup { fzf_colors = true }
 require('mini.completion').setup {}
 require('quicker').setup {}
 require('gitsigns').setup {}
+require('neo-tree').setup {
+  close_if_last_window = true
+}
+
