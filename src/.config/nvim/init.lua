@@ -107,6 +107,39 @@ vim.api.nvim_create_autocmd('VimEnter', {
   command = 'Neotree show' -- show does not focus on the buffer, so we start on the actual opened file
 })
 
+-- setup treesitter
+local PARSERS = {
+  'html',
+  'css',
+  'javascript',
+  'typescript',
+  'python',
+  'haskell',
+  'cpp',
+  'c',
+  'lua',
+  'sql',
+  'zsh',
+  'ssh_config',
+  'git_config',
+  'nginx',
+  'just',
+  'gitignore',
+  'dockerfile',
+  'json',
+  'yaml',
+  'latex',
+  'markdown'
+}
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = PARSERS,
+  callback = function()
+    vim.treesitter.start()
+  end,
+})
+
+
 -- USER COMMANDS: DEFINE CUSTOM COMMANDS
 --
 -- See `:h nvim_create_user_command()` and `:h user-commands`
@@ -150,7 +183,10 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons",
 
   -- vim sleuth
-  "https://github.com/tpope/vim-sleuth"
+  "https://github.com/tpope/vim-sleuth",
+
+  -- treesitter (syntax highlighting)
+  "https://github.com/nvim-treesitter/nvim-treesitter"
 })
 
 require('fzf-lua').setup { fzf_colors = true }
@@ -160,4 +196,14 @@ require('gitsigns').setup {}
 require('neo-tree').setup {
   close_if_last_window = true
 }
+
+-- Treesitter - if you get an error, make sure to install tree-sitter-cli
+
+local treesitter = require('nvim-treesitter')
+
+treesitter.setup {}
+
+treesitter.install(PARSERS)
+
+treesitter.update()
 
