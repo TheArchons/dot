@@ -137,6 +137,9 @@ vim.pack.add({
   "https://github.com/MunifTanjim/nui.nvim",
   -- optional, but recommended
   "https://github.com/nvim-tree/nvim-web-devicons",
+
+  -- vim sleuth
+  "https://github.com/tpope/vim-sleuth"
 })
 
 require('fzf-lua').setup { fzf_colors = true }
