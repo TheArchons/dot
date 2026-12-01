@@ -6,3 +6,5 @@
 [core]
 	autocrlf = input
 	excludesfile = /Users/archons/.gitignore
+[merge]
+	tool = nvimdiff
