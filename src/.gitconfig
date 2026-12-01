@@ -8,3 +8,5 @@
 	excludesFile = ~/.gitignore
 [push]
 	autoSetupRemote = true
+[commit]
+	verbose = true
