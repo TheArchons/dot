@@ -185,11 +185,14 @@ vim.pack.add({
   -- vim sleuth
   "https://github.com/tpope/vim-sleuth",
 
+  -- autopairs (close brackets)
+  "https://github.com/windwp/nvim-autopairs",
+
   -- treesitter (syntax highlighting)
   "https://github.com/nvim-treesitter/nvim-treesitter",
 
-  -- kanagawa
-  "https://github.com/rebelot/kanagawa.nvim"
+  -- kanagawa theme
+  "https://github.com/rebelot/kanagawa.nvim",
 })
 
 require('fzf-lua').setup { fzf_colors = true }
@@ -199,6 +202,9 @@ require('gitsigns').setup {}
 require('neo-tree').setup {
   close_if_last_window = true
 }
+require('nvim-autopairs').setup {}
+
+-- EXTRA CONFIG FOR PLUGINS
 
 -- Treesitter - if you get an error, make sure to install tree-sitter-cli
 
