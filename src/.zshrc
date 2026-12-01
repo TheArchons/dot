@@ -26,6 +26,9 @@ bindkey -M viins '^[[1;3C' forward-word
 bindkey -M viins '^[[1;9D' beginning-of-line
 bindkey -M viins '^[[1;9C' end-of-line
 
+# make cmd backspace delete the word
+bindkey -M viins '^[^?' backward-kill-word
+
 
 # PATH configuration
 

@@ -82,6 +82,9 @@ vim.keymap.set({ 'i' }, '<M-Left>', '<C-o>b')
 vim.keymap.set({ 'i' }, '<D-Right>', '<C-o>$')
 vim.keymap.set({ 'i' }, '<D-Left>', '<C-o>0')
 
+-- use option backspace in insert mode to delete a word
+vim.keymap.set({ 'i' }, '<M-BS>', '<C-w>')
+
 -- FzfLua hotkeys
 vim.keymap.set({ 'n', 't' }, '<leader>f', '<cmd>:FzfLua grep_project<cr>')
 vim.keymap.set({ 'n', 't' }, '<leader>p', '<cmd>:FzfLua files<cr>')
