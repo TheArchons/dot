@@ -1,5 +1,11 @@
 .idea
-python
-python3*
 .DS_STORE
 bruno
+.claude/settings.local.json
+.claude/worktrees
+.worktreeinclude
+
+**/.claude/.cc-writes/
+.codegraph/
+
+**/.claude/settings.local.json
