@@ -186,7 +186,10 @@ vim.pack.add({
   "https://github.com/tpope/vim-sleuth",
 
   -- treesitter (syntax highlighting)
-  "https://github.com/nvim-treesitter/nvim-treesitter"
+  "https://github.com/nvim-treesitter/nvim-treesitter",
+
+  -- kanagawa
+  "https://github.com/rebelot/kanagawa.nvim"
 })
 
 require('fzf-lua').setup { fzf_colors = true }
@@ -206,4 +209,17 @@ treesitter.setup {}
 treesitter.install(PARSERS)
 
 treesitter.update()
+
+-- kanagawa
+
+require('kanagawa').setup {
+  overrides = function(colors)
+    return {
+      ["@variable"] = { fg = colors.palette.sakuraPink },
+      Number = { fg = "#DFAF78" }, -- Number used to be sakuraPink, but now variables use that
+    }
+  end
+}
+
+vim.cmd.colorscheme "kanagawa"
 
