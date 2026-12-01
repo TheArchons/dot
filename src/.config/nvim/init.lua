@@ -74,6 +74,14 @@ vim.keymap.set({ 'n' }, '<leader>j', '<C-w>j')
 vim.keymap.set({ 'n' }, '<leader>k', '<C-w>k')
 vim.keymap.set({ 'n' }, '<leader>l', '<C-w>l')
 
+-- use option left/right in insert mode as w and b
+vim.keymap.set({ 'i' }, '<M-Right>', '<C-o>w')
+vim.keymap.set({ 'i' }, '<M-Left>', '<C-o>b')
+
+-- use cmd left/right in insert mode as 0 and $
+vim.keymap.set({ 'i' }, '<D-Right>', '<C-o>$')
+vim.keymap.set({ 'i' }, '<D-Left>', '<C-o>0')
+
 -- FzfLua hotkeys
 vim.keymap.set({ 'n', 't' }, '<leader>f', '<cmd>:FzfLua grep_project<cr>')
 vim.keymap.set({ 'n', 't' }, '<leader>p', '<cmd>:FzfLua files<cr>')

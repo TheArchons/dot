@@ -18,9 +18,14 @@ autoload -z edit-command-line
 zle -N edit-command-line
 bindkey -M vicmd v edit-command-line
 
-# made option left/right move by words
-bindkey -M viins '^[b' backward-word
-bindkey -M viins '^[f' forward-word
+# make option left/right move by words
+bindkey -M viins '^[[1;3D' backward-word
+bindkey -M viins '^[[1;3C' forward-word
+
+# make cmd left/right jump to start/end of line
+bindkey -M viins '^[[1;9D' beginning-of-line
+bindkey -M viins '^[[1;9C' end-of-line
+
 
 # PATH configuration
 
