@@ -41,11 +41,17 @@ vim.pack.add({
 -- We do short plugin configs here
 require('fzf-lua').setup { fzf_colors = true }
 require('neo-tree').setup {
-  close_if_last_window = true
+  close_if_last_window = true,
+  filesystem = {
+    filtered_items = {
+      visible = true
+    }
+  }
 }
 require('nvim-autopairs').setup {}
 
 -- Longer configs are in a separate file
+--
 require('plugins.treesitter')
 require('plugins.kanagawa')
 
