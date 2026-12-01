@@ -5,8 +5,11 @@
 	email = github@thearchons.xyz
 [core]
 	autocrlf = input
-	excludesFile = ~/.gitignore
+	excludesfile = ~/.gitignore
+[merge]
+	tool = nvimdiff
 [push]
 	autoSetupRemote = true
 [commit]
 	verbose = true
+
