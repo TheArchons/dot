@@ -40,6 +40,9 @@ vim.pack.add({
 
 -- We do short plugin configs here
 require('fzf-lua').setup { fzf_colors = true }
+require('mini.completion').setup {}
+require('quicker').setup {}
+require('gitsigns').setup {}
 require('neo-tree').setup {
   close_if_last_window = true,
   filesystem = {
