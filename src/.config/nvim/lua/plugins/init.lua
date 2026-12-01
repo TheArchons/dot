@@ -49,6 +49,15 @@ require('neo-tree').setup {
     filtered_items = {
       visible = true
     }
+  },
+  event_handlers = {
+    {
+      event = "neo_tree_buffer_enter", -- show line numbers
+      handler = function()
+        vim.opt_local_number = true
+        vim.opt_local.relativenumber = true
+      end
+    }
   }
 }
 require('nvim-autopairs').setup {}
