@@ -1,0 +1,23 @@
+" Leader key
+let mapleader=" "
+
+" OPTIONS
+
+" relative numbers
+set number
+set relativenumber
+
+" yank to system keyboard
+set clipboard+=unnamed
+
+" smart case search (care about case only when the query has a capital letter)
+set ignorecase
+set smartcase
+
+" keep lines above/below the cursor
+set scrolloff=10
+
+" PLUGINS
+
+set NERDTree
+
