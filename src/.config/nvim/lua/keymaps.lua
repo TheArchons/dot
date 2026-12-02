@@ -25,6 +25,10 @@ vim.keymap.set({ 'i' }, '<D-Left>', '<C-o>0')
 vim.keymap.set({ 'i' }, '<M-BS>', '<C-w>')
 
 -- FzfLua hotkeys
-vim.keymap.set({ 'n', 't' }, '<leader>f', '<cmd>:FzfLua grep_project<cr>')
-vim.keymap.set({ 'n', 't' }, '<leader>p', '<cmd>:FzfLua files<cr>')
+vim.keymap.set({ 'n', 't' }, '<leader>F', '<cmd>:FzfLua grep_project<cr>')
+vim.keymap.set({ 'n', 't' }, '<leader>f', '<cmd>:FzfLua files<cr>')
+
+-- use <leader>y/p to yank/paste from system clipboard
+vim.keymap.set({ 'n', 'x' }, '<leader>y', '"+y')
+vim.keymap.set({ 'n', 'x' }, '<leader>p', '"+p')
 
