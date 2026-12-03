@@ -5,7 +5,7 @@ SAVEHIST=1000000000000000  # Save most-recent 10000 lines
 HISTFILE=~/.zsh_history
 
 # Source secrets
-source $HOME/.secrets
+if [[ -f $HOME/.secrets ]] source $HOME/.secrets
 
 # Use vi mode
 bindkey -v
@@ -80,13 +80,15 @@ alias ll="eza -la"
 # set c to clear
 alias c="clear"
 
-# remind me to use trash-cli instead of rm
-alias rm="echo 'rm is cringe tbh, use tp instead'"
-
-# shorten trash-cli commands
-alias tp="trash-put"
-alias tls="trash-list"
-alias tre="trash-restore"
+if which trash-put; then
+  # remind me to use trash-cli instead of rm
+  alias rm="echo 'rm is cringe tbh, use tp instead'"
+  
+  # shorten trash-cli commands
+  alias tp="trash-put"
+  alias tls="trash-list"
+  alias tre="trash-restore"
+fi
 
 # systemd aliases
 
