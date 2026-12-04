@@ -71,7 +71,7 @@ alias dlph="nohup dolphin . >/dev/null 2>&1 &"
 # set nvim as the default editor
 export EDITOR=nvim
 
-if which eza; then
+if which eza > /dev/null; then
   # set l to eza
   alias l="eza -a"
 
@@ -82,14 +82,14 @@ else
   alias ll="ls -la"
 fi
 
-if ! which zoxide; then
+if ! which zoxide > /dev/null; then
   alias z="cd"
 fi
 
 # set c to clear
 alias c="clear"
 
-if which trash-put; then
+if which trash-put > /dev/null; then
   # remind me to use trash-cli instead of rm
   alias rm="echo 'rm is cringe tbh, use tp instead'"
   
@@ -116,11 +116,11 @@ alias inst='sudo dnf install'
 
 # Init scripts for tools
 
-if which zoxide; then eval "$(zoxide init zsh)"; fi
+if which zoxide > /dev/null; then eval "$(zoxide init zsh)"; fi
 
-if which starship; then eval "$(starship init zsh)"; fi
+if which starship > /dev/null; then eval "$(starship init zsh)"; fi
 
-if which atuin; then eval "$(atuin init zsh --disable-up-arrow)"; fi
+if which atuin > /dev/null; then eval "$(atuin init zsh --disable-up-arrow)"; fi
 
 
 # Utilities
