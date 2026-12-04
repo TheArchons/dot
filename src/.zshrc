@@ -5,7 +5,7 @@ SAVEHIST=1000000000000000  # Save most-recent 10000 lines
 HISTFILE=~/.zsh_history
 
 # Source secrets
-if [[ -f $HOME/.secrets ]] source $HOME/.secrets
+if [[ -f $HOME/.secrets ]]; then source $HOME/.secrets; fi
 
 # Use vi mode
 bindkey -v
@@ -71,11 +71,20 @@ alias dlph="nohup dolphin . >/dev/null 2>&1 &"
 # set nvim as the default editor
 export EDITOR=nvim
 
-# set l to eza
-alias l="eza -a"
+if which eza; then
+  # set l to eza
+  alias l="eza -a"
 
-# set ll to eza -l
-alias ll="eza -la"
+  # set ll to eza -l
+  alias ll="eza -la"
+else
+  alias l="ls -a"
+  alias ll="ls -la"
+fi
+
+if ! which zoxide; then
+  alias z="cd"
+fi
 
 # set c to clear
 alias c="clear"
@@ -107,11 +116,11 @@ alias inst='sudo dnf install'
 
 # Init scripts for tools
 
-eval "$(zoxide init zsh)"
+if which zoxide; then eval "$(zoxide init zsh)"; fi
 
-eval "$(starship init zsh)"
+if which starship; then eval "$(starship init zsh)"; fi
 
-eval "$(atuin init zsh --disable-up-arrow)"
+if which atuin; then eval "$(atuin init zsh --disable-up-arrow)"; fi
 
 
 # Utilities
