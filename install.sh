@@ -21,8 +21,9 @@ link_items() {
 
 if [[ $1 ]]; then
     # remote specified, install it there
-    scp -r . $1:~/dot
-    ssh $1 "~/dot/install.sh"
+    ssh $1 "mkdir -p ~/dot" &&
+        scp -r ./src ./install.sh $1:~/dot &&
+        ssh $1 "~/dot/install.sh"
 else
     link_items "$SRC_DIR" ~
 fi
