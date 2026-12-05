@@ -1,20 +1,35 @@
-.window-buttongroup {
-    display: none !important;
+.mainbar .toolbar-mainbar,
+.mainbar .toolbar-mainbar .window-buttongroup,
+.mainbar .toolbar-mainbar .button-toolbar button,
+.mainbar .toolbar-mainbar .toolbar-extensions,
+.mainbar .toolbar-mainbar .toolbar-extensions .button-toolbar button {
+    height: calc(30px / var(--uiZoomLevel)) !important;
+    min-height: unset !important;
 }
 
-.mainbar {
-    margin-left: 150px !important;
+#browser.mac .window-buttongroup.on-mainbar {
+  display: none;
 }
 
-.toolbar {
-    padding-left: 0 !important;
-    min-height: 0 !important;
+#browser.mac #header {
+  display: none;
 }
 
-.bookmark-bar {
-    margin-left: 150px !important;
+.toolbar-tabbar-before {
+    display: none;
 }
 
-.SlideBar {
-    display: none !important;
+#browser.mac .mainbar {
+  margin-top: 0px;
+  padding-left: 69px;
 }
+
+#browser.mac.address-bottom #main > .mainbar {
+  order: 0;
+}
+
+#browser.mac.address-bottom #main .above .OmniDropdown {
+  top: inherit;
+  bottom: unset;
+}
+
