@@ -29,6 +29,9 @@ bindkey -M viins '^[[1;9C' end-of-line
 # make cmd backspace delete the word
 bindkey -M viins '^[^?' backward-kill-word
 
+# if atuin isn't installed, make ctrl + r do backwards search
+bindkey "^R" history-incremental-search-backward
+
 
 # PATH configuration
 
@@ -56,9 +59,11 @@ export PATH="/opt/homebrew/opt/trash-cli/bin:$PATH"
 # gcloud extensions
 export PATH="$PATH:/opt/homebrew/share/google-cloud-sdk/bin"
 
-# uv source script
-. "$HOME/.local/bin/env"
+# set nvim as the default editor
+export EDITOR=nvim
 
+# uv source script
+if [[ -f ~/.local/bin/env ]]; then . "$HOME/.local/bin/env"; fi
 
 # Aliases
 
@@ -67,9 +72,6 @@ alias sudo='sudo '
 
 # set dlph to autorun dolphin without outputting text to the terminal
 alias dlph="nohup dolphin . >/dev/null 2>&1 &"
-
-# set nvim as the default editor
-export EDITOR=nvim
 
 if which eza > /dev/null; then
   # set l to eza
