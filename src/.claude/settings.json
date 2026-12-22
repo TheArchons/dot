@@ -10,10 +10,6 @@
       "mcp__linear-server__get_issue",
       "mcp__linear-server__list_comments"
     ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)"
-    ],
     "defaultMode": "default"
   },
   "model": "opus",

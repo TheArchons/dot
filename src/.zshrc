@@ -113,6 +113,8 @@ alias srch='sudo dnf search'
 
 alias inst='sudo dnf install'
 
+alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
+
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 
 

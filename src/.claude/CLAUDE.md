@@ -17,6 +17,8 @@ Unless your user-level `~/.claude/CLAUDE.md` explicitly says that you are in a s
 
 When I ask "why" or question a decision mid-task, reply with a text-only explanation and end your turn — never bundle the next edit or tool call into the same message. Resume editing only after I respond.
 
+When explaning things, make sure to focus on the why. In writing, prefer verbosity to brevity. Especially avoid coming up with your own terms without defining them.
+
 In code comments and docstrings, never reference planning-doc IDs (R8, U4, AE3, plan filenames) — future readers won't have the plan. State the constraint itself instead.
 
 In Python, always use `typing.Annotated` for parameter metadata when the framework supports it, never the default-value style — e.g. FastAPI `session: Annotated[AsyncSession, Depends(get_session)]` and `offset: Annotated[int, Query(ge=0)] = 0`, not `= Depends(...)` / `= Query(0, ...)`. Hoist repeated annotated dependencies into a shared alias (e.g. `SessionDep`) instead of repeating them per endpoint.
@@ -36,5 +38,7 @@ If you need to call an external api (especially LLMs) ask me if training and ZDR
 If you are confused about my prompt or you foresee issues with it, tell me first before implementing.
 
 Unless otherwise specificed, respond in ASD-STE100. Comments/code should also be in this style, with the only exception being user facing content.
+
+Before you make each edit, explain it briefly.
 
 Prefer descriptive names for methods, functions, variables, etc over short ones. Longer names are not an issue, especially since IDEs suggest name completions. Prefer simpler terms rather than jargon as well.
